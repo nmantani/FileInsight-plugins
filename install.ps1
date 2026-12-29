@@ -138,9 +138,9 @@ function download_file($url, $save_path) {
     }
 
     # curl.exe has been available since Windows 10 version 1803
-    $agent = "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0"
+    $agent = "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
     if (Get-Command curl.exe -ea SilentlyContinue) {
-        # XXX: setting user-agent header is required to download QuickLZ library
+        # XXX: setting user-agent header is required to download QuickLZ library and aPLib
         if ($PROXY_URL) {
             curl.exe -f -x "$PROXY_URL" -A "$agent" -Lo "$save_path" "$url"
         } else {
